@@ -1,198 +1,58 @@
-CREATE TABLE libros.libro (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    titulo VARCHAR(100),
-    descripcion VARCHAR(100),
-    portada VARCHAR(100),
-    idautor INT
-);
+
+CREATE TABLE `libro` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `titulo` varchar(150) NOT NULL,
+  `paginas` int(11) NOT NULL,
+  `fecha_publicacion` date NOT NULL,
+  `editorial` varchar(100) NOT NULL,
+  `idautor` int(11) NOT NULL,
+  PRIMARY KEY (`id`),
+  KEY `fk_libro_autor` (`idautor`),
+  CONSTRAINT `fk_libro_autor` FOREIGN KEY (`idautor`) REFERENCES `autor` (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=41 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 
--- Cambia el tipo de dato de la columna descripcion a TEXT para permitir descripciones más largas
-ALTER TABLE `libros`.`libro` 
-CHANGE COLUMN `descripcion` `descripcion` TEXT NULL DEFAULT NULL ;
 
-
-
--- Agrega libros a la tabla libro
-INSERT INTO libros.libro (titulo, descripcion, portada, idautor)
+INSERT INTO `libros`.`libro`
+(`titulo`, `paginas`, `fecha_publicacion`, `editorial`, `idautor`)
 VALUES
-('Cien Años de Soledad',
- 'Historia de la familia Buendia en el pueblo de Macondo.',
- 'cien.jpg',
- 1),
-
-('El Amor en los Tiempos del Colera',
- 'Relato sobre un amor que perdura durante décadas.',
- 'amor.jpg',
- 1),
-
-('Harry Potter y la Piedra Filosofal',
- 'Un joven descubre que es mago y entra a Hogwarts.',
- 'hp1.jpg',
- 2),
-
-('Harry Potter y la Camara Secreta',
- 'Harry investiga misteriosos ataques en Hogwarts.',
- 'hp2.jpg',
- 2),
-
-('It',
- 'Un grupo de amigos enfrenta una entidad maligna.',
- 'it.jpg',
- 3),
-
-('El Resplandor',
- 'Un escritor y su familia viven sucesos aterradores en un hotel.',
- 'shining.jpg',
- 3),
-
-('1984',
- 'Un hombre lucha contra un gobierno totalitario y vigilante.',
- '1984.jpg',
- 4),
-
-('Rebelion en la Granja',
- 'Animales se rebelan contra los humanos para gobernarse.',
- 'farm.jpg',
- 4),
-
-('Viaje al Centro de la Tierra',
- 'Expedicion hacia las profundidades del planeta.',
- 'viaje.jpg',
- 5),
-
-('20,000 Leguas de Viaje Submarino',
- 'Aventura submarina a bordo del Nautilus.',
- 'leguas.jpg',
- 5);
-
-
- -- agregando mas titulos
-
- INSERT INTO libros.libro (titulo, descripcion, portada, idautor)
-VALUES
-
--- Gabriel García Márquez (idautor = 1)
-('Cronica de una Muerte Anunciada',
- 'Investigacion sobre un asesinato anunciado por todo un pueblo.',
- 'cronica.jpg', 1),
-
-('El Otoño del Patriarca',
- 'Retrato de un dictador y su soledad en el poder.',
- 'patriarca.jpg', 1),
-
-('Del Amor y Otros Demonios',
- 'Historia de una joven acusada de posesion demoniaca.',
- 'demonios.jpg', 1),
-
-('La Hojarasca',
- 'Relato sobre la vida y muerte de un medico en Macondo.',
- 'hojarasca.jpg', 1),
-
-('El Coronel No Tiene Quien le Escriba',
- 'Un coronel espera una pension que nunca llega.',
- 'coronel.jpg', 1),
-
-('Memoria de Mis Putas Tristes',
- 'Reflexion sobre el amor y la vejez.',
- 'memoria.jpg', 1),
-
--- J.K. Rowling (idautor = 2)
-('Harry Potter y el Prisionero de Azkaban',
- 'Harry descubre secretos sobre su pasado.',
- 'hp3.jpg', 2),
-
-('Harry Potter y el Caliz de Fuego',
- 'Harry participa en un peligroso torneo magico.',
- 'hp4.jpg', 2),
-
-('Harry Potter y la Orden del Fenix',
- 'Los estudiantes enfrentan nuevas amenazas.',
- 'hp5.jpg', 2),
-
-('Harry Potter y el Misterio del Principe',
- 'Se revelan secretos sobre Voldemort.',
- 'hp6.jpg', 2),
-
-('Harry Potter y las Reliquias de la Muerte',
- 'La batalla final contra Voldemort comienza.',
- 'hp7.jpg', 2),
-
-('Animales Fantasticos y Donde Encontrarlos',
- 'Guia de criaturas magicas del mundo magico.',
- 'animales.jpg', 2),
-
--- Stephen King (idautor = 3)
-('Carrie',
- 'Una adolescente desarrolla poderes telequineticos.',
- 'carrie.jpg', 3),
-
-('Misery',
- 'Un escritor es retenido por una admiradora obsesiva.',
- 'misery.jpg', 3),
-
-('Cementerio de Animales',
- 'Una familia descubre un misterioso cementerio.',
- 'cementerio.jpg', 3),
-
-('Doctor Sueño',
- 'Continuacion de la historia de El Resplandor.',
- 'doctor.jpg', 3),
-
-('La Torre Oscura',
- 'Un pistolero busca la legendaria Torre Oscura.',
- 'torre.jpg', 3),
-
-('Apocalipsis',
- 'Una pandemia destruye gran parte de la humanidad.',
- 'apocalipsis.jpg', 3),
-
--- George Orwell (idautor = 4)
-('Homenaje a Cataluña',
- 'Experiencias del autor durante la Guerra Civil Española.',
- 'cataluna.jpg', 4),
-
-('Sin Blanca en Paris y Londres',
- 'Relato de pobreza en dos grandes ciudades.',
- 'paris.jpg', 4),
-
-('Los Dias de Birmania',
- 'Critica al colonialismo britanico en Asia.',
- 'birmania.jpg', 4),
-
-('La Hija del Clerigo',
- 'Historia de una mujer en busca de identidad.',
- 'clerigo.jpg', 4),
-
-('Que No Muera la Aspidistra',
- 'Un hombre rechaza los valores materialistas.',
- 'aspidistra.jpg', 4),
-
-('Subir a por Aire',
- 'Reflexion sobre los cambios sociales y personales.',
- 'aire.jpg', 4),
-
--- Julio Verne (idautor = 5)
-('La Vuelta al Mundo en 80 Dias',
- 'Apuesta para recorrer el mundo en tiempo record.',
- '80dias.jpg', 5),
-
-('De la Tierra a la Luna',
- 'Proyecto para viajar a la Luna mediante un cañon.',
- 'luna.jpg', 5),
-
-('La Isla Misteriosa',
- 'Supervivencia y aventura en una isla desconocida.',
- 'isla.jpg', 5),
-
-('Cinco Semanas en Globo',
- 'Exploracion de Africa en globo aerostatico.',
- 'globo.jpg', 5),
-
-('Miguel Strogoff',
- 'Mensajero del zar enfrenta peligros en Rusia.',
- 'strogoff.jpg', 5),
-
-('La Casa de Vapor',
- 'Viaje extraordinario a traves de la India.',
- 'vapor.jpg', 5);
+('It', 1138, '1986-09-15', 'Viking Press', 1),
+('The Shining', 447, '1977-01-28', 'Doubleday', 1),
+('Carrie', 199, '1974-04-05', 'Doubleday', 1),
+('Misery', 310, '1987-06-08', 'Viking Press', 1),
+('Pet Sematary', 374, '1983-11-14', 'Doubleday', 1),
+('Harry Potter and the Philosopher Stone', 223, '1997-06-26', 'Bloomsbury', 2),
+('Harry Potter and the Chamber of Secrets', 251, '1998-07-02', 'Bloomsbury', 2),
+('Harry Potter and the Prisoner of Azkaban', 317, '1999-07-08', 'Bloomsbury', 2),
+('Harry Potter and the Goblet of Fire', 636, '2000-07-08', 'Bloomsbury', 2),
+('Harry Potter and the Order of the Phoenix', 766, '2003-06-21', 'Bloomsbury', 2),
+('Murder on the Orient Express', 256, '1934-01-01', 'Collins Crime Club', 3),
+('And Then There Were None', 272, '1939-11-06', 'Collins Crime Club', 3),
+('The Murder of Roger Ackroyd', 312, '1926-06-01', 'William Collins Sons', 3),
+('Death on the Nile', 288, '1937-11-01', 'Collins Crime Club', 3),
+('The ABC Murders', 256, '1936-01-06', 'Collins Crime Club', 3),
+('Foundation', 255, '1951-06-01', 'Gnome Press', 4),
+('I Robot', 253, '1950-12-02', 'Gnome Press', 4),
+('Foundation and Empire', 247, '1952-10-01', 'Gnome Press', 4),
+('Second Foundation', 210, '1953-01-01', 'Gnome Press', 4),
+('The Gods Themselves', 288, '1972-03-01', 'Doubleday', 4),
+('Cien anos de soledad', 417, '1967-05-30', 'Editorial Sudamericana', 5),
+('El amor en los tiempos del colera', 368, '1985-09-05', 'Editorial Oveja Negra', 5),
+('Cronica de una muerte anunciada', 122, '1981-01-01', 'Editorial La Oveja Negra', 5),
+('El coronel no tiene quien le escriba', 96, '1961-01-01', 'Editorial Aguirre', 5),
+('La hojarasca', 148, '1955-01-01', 'Ediciones S.L.B.', 5),
+('Doctor Sleep', 531, '2013-09-24', 'Scribner', 1),
+('11/22/63', 849, '2011-11-08', 'Scribner', 1),
+('Harry Potter and the Half Blood Prince', 607, '2005-07-16', 'Bloomsbury', 2),
+('Harry Potter and the Deathly Hallows', 607, '2007-07-21', 'Bloomsbury', 2),
+('Crooked House', 256, '1949-03-01', 'Collins Crime Club', 3),
+('Evil Under the Sun', 256, '1941-06-01', 'Collins Crime Club', 3),
+('The Caves of Steel', 224, '1953-02-01', 'Doubleday', 4),
+('The Naked Sun', 288, '1957-10-01', 'Doubleday', 4),
+('Del amor y otros demonios', 176, '1994-01-01', 'Editorial Norma', 5),
+('Memoria de mis putas tristes', 128, '2004-10-01', 'Random House', 5),
+('The Stand', 823, '1978-10-03', 'Doubleday', 1),
+('The Casual Vacancy', 503, '2012-09-27', 'Little Brown', 2),
+('The Mysterious Affair at Styles', 296, '1920-10-01', 'John Lane', 3),
+('Prelude to Foundation', 403, '1988-06-01', 'Doubleday', 4),
+('El general en su laberinto', 285, '1989-01-01', 'Editorial Oveja Negra', 5);
